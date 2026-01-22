@@ -2,9 +2,7 @@ package br.com.uema.InPlace.models;
 
 import jakarta.persistence.*;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
 @Entity
 @Table(name = "locals")
@@ -20,7 +18,7 @@ public class Local {
     private String name;
 
     @OneToMany(mappedBy = "parent")
-    private List<Local> locals = new ArrayList<>();
+    private Set<Local> locals = new HashSet<>();
 
     @OneToMany(mappedBy = "local")
     private List<Item> items = new ArrayList<>();
@@ -37,7 +35,7 @@ public class Local {
         return id;
     }
 
-    public List<Local> getLocals() {
+    public Set<Local> getLocals() {
         return locals;
     }
 
