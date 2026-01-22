@@ -14,6 +14,7 @@ public class Tag {
     private String name;
 
     @Column(nullable = false)
+    //TODO validar se a cor está em formato hexadecimal
     private String color;
 
     public Tag() {
