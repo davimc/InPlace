@@ -11,14 +11,14 @@ import java.util.List;
 @Service
 public class TagService {
 
-    private final TagRepository itemRepository;
+    private final TagRepository repository;
 
-    public TagService(TagRepository itemRepository) {
-        this.itemRepository = itemRepository;
+    public TagService(TagRepository repository) {
+        this.repository = repository;
     }
 
     protected Tag findObj(Long id) {
-        return itemRepository.findById(id).orElseThrow(()-> new ObjectNotFoundException(id, Tag.class));
+        return repository.findById(id).orElseThrow(()-> new ObjectNotFoundException(id, Tag.class));
     }
 
     public TagDTO findByIdDTO(Long id) {
@@ -26,8 +26,8 @@ public class TagService {
     }
 
     public List<TagDTO> findAllDTO() {
-        List<Tag> items = itemRepository.findAll();
-        return items.stream().map(TagDTO::new).toList();
+        List<Tag> obj = repository.findAll();
+        return obj.stream().map(TagDTO::new).toList();
     }
 
 
